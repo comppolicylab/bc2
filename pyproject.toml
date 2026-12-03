@@ -10,9 +10,9 @@ dependencies = [
     "pydantic-settings==2.14.2",
     "click>=8.4.2,<9.0.0",
     "tqdm==4.68.3",
-    "pypdf==6.19.0",
+    "pypdf==6.20.0",
     "openai>=2.44.0",
-    "reportlab==5.0.0",
+    "reportlab==5.0.1",
     "azure-storage-blob==12.30.0",
     "azure-identity==1.25.3",
     "typer>=0.26.8",
@@ -26,13 +26,13 @@ dependencies = [
     "azure-ai-documentintelligence>=1.0.2",
 ]
 name = "bc2"
-version = "0.8.6"
+version = "0.8.7"
 description = "Race-blind charging redaction libary."
 readme = "README.md"
 
 [dependency-groups]
 dev = [
-    "pre-commit==4.6.0",
+    "pre-commit==4.6.2",
     "pytest==9.1.1",
     "pytest-asyncio>=1.4.0",
     "python-jsonschema-objects<1.0.0,>=0.5.5",
@@ -40,7 +40,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.11.26,<0.12.0"]
+requires = ["uv_build>=0.11.26,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.ruff]
