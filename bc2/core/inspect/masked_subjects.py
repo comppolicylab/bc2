@@ -71,15 +71,18 @@ class OpenAIMaskedSubjectsInspectDriver(BaseInspectDriver):
             )
             return input
 
-        # Turn list of annotations into a map from name to replacement
-        placeholders = NameToMaskMap()
+        # Start from the known placeholders, then add any names inferred from
+        # the bracketed redactions. Known placeholders take precedence, since
+        # the redactor may emit them without delimiters.
+        placeholders = NameToMaskMap.merge(placeholders, context.placeholders)
         for a in infer_annotations(
             input.original,
             input.redacted,
             delimiters=input.delimiters,
             truncated=input.truncated,
         ):
-            placeholders.set_mask(a["original"], a["redacted"])
+            if a["original"] not in placeholders:
+                placeholders.set_mask(a["original"], a["redacted"])
 
         context.masked_subjects = self.generate_with_retry(
             input.original, subjects, placeholders, debug=context.debug
